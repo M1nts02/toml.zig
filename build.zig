@@ -4,7 +4,7 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const toml_module = b.createModule(.{
+    const toml_module = b.addModule("toml", .{
         .root_source_file = b.path("src/toml.zig"),
         .target = target,
         .optimize = optimize,

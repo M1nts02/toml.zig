@@ -6,38 +6,25 @@ A lightweight TOML parser written in Zig. It provides a zero-copy value tree for
 
 - Zig 0.17.1 or newer in the 0.17.x series
 
-## Building
+## Installation
 
-Build the static library:
-
-```sh
-zig build
-```
-
-Build an optimized library:
+Fetch the package from GitHub and save it as a dependency named `toml`:
 
 ```sh
-zig build -Doptimize=ReleaseFast
+zig fetch --save=toml git+https://github.com/M1nts02/toml.zig
 ```
 
-Run all unit and integration tests:
+This adds the package URL and content hash to your `build.zig.zon`.
 
-```sh
-zig build test --summary all
-```
-
-## Adding the module to your project
-
-To use the parser from a local checkout, create a module in your `build.zig` and import it into your executable:
+Then import the module in your `build.zig`:
 
 ```zig
-const toml_module = b.createModule(.{
-    .root_source_file = b.path("path/to/toml.zig/src/toml.zig"),
+const toml_dep = b.dependency("toml", .{
     .target = target,
     .optimize = optimize,
 });
 
-exe.root_module.addImport("toml", toml_module);
+exe.root_module.addImport("toml", toml_dep.module("toml"));
 ```
 
 The source can then be imported with:
