@@ -1,0 +1,22 @@
+# toml.zig test fixture
+# Exercises tables, arrays of tables and dotted keys.
+
+title = "toml.zig test fixture"
+
+[owner]
+name = "Tom"
+age = 42
+
+[database]
+ports = [ 8000, 8001, 8002 ]
+enabled = true
+pi = 3.14159
+
+[[products]]
+name = "Hammer"
+sku = 738594937
+
+[[products]]
+name = "Nail"
+sku = 284758393
+color = "gray"

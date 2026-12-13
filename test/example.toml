@@ -1,0 +1,25 @@
+# example.toml fixture
+# Exercises number formats, arrays, inline tables and dotted keys.
+
+int = 42
+negint = -17
+hex = 0xDEADBEEF
+oct = 0o755
+bin = 0b1010
+float = 6.28
+bool_t = true
+bool_f = false
+string = "hello"
+array = [ 1, 2, 3 ]
+
+[a.b.c]
+dotted.value = "deep"
+
+[[fruit]]
+name = "apple"
+
+[[fruit]]
+name = "banana"
+
+[inline]
+point = { x = 1, y = 2 }

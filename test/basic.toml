@@ -1,0 +1,4 @@
+# basic.toml fixture
+
+[foo]
+hi = "there"
